@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/outcome/record-outcome/record-outcome.sh. Profile digest: db6f6d45d2c6. Update with `software-factory update --force`; consumer edits may be overwritten.
+# Managed by @agenticfactorylabs/loop@0.5.1. Source: payload/actions/outcome/record-outcome/record-outcome.sh. Profile digest: 46ca429ead8d. Update with `software-factory update --force`; consumer edits may be overwritten.
 #
 # One line per job saying what happened and why (FR-058).
 #
@@ -94,6 +94,11 @@ readonly REASONS=(
   # The stage a promotion would leave is red: its required check failed at its tip, so nothing
   # is promoted from it until CI is green there again (012 T017, decision D17).
   stage-red
+  # A workstream piece the gate would merge waits for its partners or what it depends on (feature
+  # 013 FR-011); its verdict is unchanged, and the home's belt merges it when the set is ready.
+  workstream-held
+  # A tracker home could not read its tracker, so no ticket was imported this run (013 FR-020).
+  tracker-unreachable
   # A human is needed, or the machinery could not proceed.
   conflict-handed-off
   review-requested

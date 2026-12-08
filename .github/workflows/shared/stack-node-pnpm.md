@@ -1,5 +1,5 @@
 ---
-# Managed by @software-factory-dev/loop@0.5.1. Source: stacks/node-pnpm/pack.yml. Profile digest: db6f6d45d2c6. Update with `software-factory update --force`; consumer edits may be overwritten.
+# Managed by @agenticfactorylabs/loop@0.5.1. Source: stacks/node-pnpm/pack.yml. Profile digest: 46ca429ead8d. Update with `software-factory update --force`; consumer edits may be overwritten.
 # Generated from the pack by cli/scripts/write-pack-imports.mjs; change the pack, not this file.
 network:
   allowed:
