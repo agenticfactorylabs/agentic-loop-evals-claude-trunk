@@ -129,15 +129,6 @@
     "llm.secret": "ANTHROPIC_API_KEY",
     "memory.enabled": false,
     "name": "loop-evals-trunk-claude",
-    "projects[0].build": "pnpm run build",
-    "projects[0].format": "pnpm run format",
-    "projects[0].install": "pnpm install --frozen-lockfile",
-    "projects[0].label": "app",
-    "projects[0].lint": "pnpm run lint",
-    "projects[0].lintFix": "pnpm run lint --fix",
-    "projects[0].path": ".",
-    "projects[0].stack": "node-pnpm",
-    "projects[0].test": "pnpm run test",
     "release.defaultBump": "minor",
     "release.versionSource": "git-tag",
     "release.viaPullRequest": false,
@@ -154,7 +145,20 @@
       "node-pnpm"
     ],
     "tracker.kind": "github-issues",
-    "version": 1
+    "version": 1,
+    "projects": [
+      {
+        "build": "pnpm run build",
+        "format": "pnpm run format",
+        "install": "pnpm install --frozen-lockfile",
+        "label": "app",
+        "lint": "pnpm run lint",
+        "lintFix": "pnpm run lint --fix",
+        "path": ".",
+        "stack": "node-pnpm",
+        "test": "pnpm run test"
+      }
+    ]
   },
   "source": {
     "audit.cronSlot": "repo",
@@ -267,15 +271,6 @@
     "llm.secret": "repo",
     "memory.enabled": "repo",
     "name": "repo",
-    "projects[0].build": "repo",
-    "projects[0].format": "stack-pack",
-    "projects[0].install": "repo",
-    "projects[0].label": "repo",
-    "projects[0].lint": "stack-pack",
-    "projects[0].lintFix": "stack-pack",
-    "projects[0].path": "repo",
-    "projects[0].stack": "repo",
-    "projects[0].test": "repo",
     "release.defaultBump": "engine",
     "release.versionSource": "repo",
     "release.viaPullRequest": "engine",
@@ -284,7 +279,8 @@
     "runners.slim": "repo",
     "stack": "repo",
     "tracker.kind": "engine",
-    "version": "repo"
+    "version": "repo",
+    "projects": "repo"
   },
   "packs": [
     {
