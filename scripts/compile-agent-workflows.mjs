@@ -1,4 +1,4 @@
-// Managed by @software-factory-dev/loop@0.5.1. Source: payload/scripts/compile-agent-workflows.mjs. Profile digest: 46ca429ead8d. Update with `software-factory update --force`; consumer edits may be overwritten.
+// Managed by @agenticfactorylabs/loop@0.5.1. Source: payload/scripts/compile-agent-workflows.mjs. Profile digest: 46ca429ead8d. Update with `software-factory update --force`; consumer edits may be overwritten.
 
 import { spawnSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -144,11 +144,9 @@ const REWRITES = [
     // gh-aw defaults NPM_CONFIG_MIN_RELEASE_AGE to 3 days, which blocks any package
     // published in the last three days with ETARGET "No matching version found ... with a
     // date before". Lowered to 1 so a fix released yesterday is usable. This is a
-    // supply-chain cooldown: shortening it accepts a newer package sooner. gh-aw v1.3.1 writes it
-    // into every lock but a Copilot one (measured on all five engines, 10/12/2026, feature 014
-    // T046), so a Copilot install compiled to an error until the row named its engines.
+    // supply-chain cooldown: shortening it accepts a newer package sooner.
     id: "npm release age",
-    when: ["opencode", "claude", "codex", "gemini"],
+    when: "always",
     upstream: "NPM_CONFIG_MIN_RELEASE_AGE is fixed at 3 days with no frontmatter override",
     apply: (t) => t.replace(/NPM_CONFIG_MIN_RELEASE_AGE: ['\"]?3['\"]?/g, "NPM_CONFIG_MIN_RELEASE_AGE: '1'"),
   },

@@ -1,7 +1,7 @@
 ---
-# Managed by @software-factory-dev/loop@0.5.1. Source: payload/workflows/agent-refine.md. Profile digest: 46ca429ead8d. Update with `software-factory update --force`; consumer edits may be overwritten.
+# Managed by @agenticfactorylabs/loop@0.5.1. Source: payload/workflows/agent-refine.md. Profile digest: 46ca429ead8d. Update with `software-factory update --force`; consumer edits may be overwritten.
 env:
-  REPO_RULES: "Refine only the selected issue into a grounded, implementation-ready user story. Read repository documentation for domain context. Write acceptance criteria that match existing patterns. Do not implement code. Install dependencies with 'pnpm install --frozen-lockfile'. Run 'pnpm run format' over the files you change before verifying. Run the repository's scripts and tools through 'pnpm'. Before any non-trivial change, read: AGENTS.md, ARCHITECTURE.md."
+  REPO_RULES: "Install with the lockfile frozen; an install that resolves a different tree is not reproducing the change under review. Run scripts through pnpm rather than npx, or a second package manager's lockfile appears in the diff."
   PLAN_EXPLORE_SKILL: plan-explore
   PLAN_STORY_SKILL: plan-story
   PLAN_STORY_COMMAND: plan-story
@@ -462,7 +462,6 @@ runs-on-slim: ubuntu-24.04
 
 engine:
   id: claude
-  args: ["--append-system-prompt", "Install dependencies with 'pnpm install --frozen-lockfile'.\n\nRun 'pnpm run format' over the files you change before verifying.\n\nRun the repository's scripts and tools through 'pnpm'.\n\nBefore any non-trivial change, read: AGENTS.md, ARCHITECTURE.md."]
   # The agent job's own concurrency group, per issue. The compiler's default is one group per
   # workflow, which serialised this worker across the whole repository whatever the router
   # allowed; the router's caller job owns the real limit (review WF-06).
@@ -606,7 +605,8 @@ timeout-minutes: 40
    No "As a / I want / so that" form. No Given/When/Then. No Mermaid. Just the marker,
    the summary, and the checklist.
 
-   Load `@humanizer` and prepare the replacement issue body, then go directly to step 6.
+   Apply the check in step 5, "Check that every criterion can be built and proven here", to each
+   task. Then load `@humanizer`, prepare the replacement issue body, and go directly to step 6.
 
 5. Before writing the story, verify coverage: list every work unit and confirm each one has
    exploration findings concrete enough for acceptance criteria. If any unit is missing, go back
@@ -620,6 +620,26 @@ timeout-minutes: 40
 
      Apply repository documentation and established conventions before finalizing the story.
      Adhere to ${{ env.REPO_RULES }}.
+
+   **Check that every criterion can be built and proven here.** The story is built by an agent
+   that has this repository, this issue and its comments, and nothing else: no network, no
+   credentials, no access to any running system or its data. For each acceptance criterion ask two
+   questions: can it be built from what is here, and can it be proven here, by a test or a run
+   inside the repository? A criterion fails the check when it needs information that is in
+   neither the repository nor the issue: real records or measurements from a running system, a
+   value or rule only a person knows, a credential, or how an outside service actually behaves.
+   Decide each criterion:
+   - It passes: keep it.
+   - It fails, and the issue or its comments already supply what is missing (a sample, an
+     extract, the exact rule): keep it, and put that information in the story beside the
+     criterion, so the builder has it.
+   - It fails, and the issue or its comments say a person checks it against the live system after
+     release: move it under a `## Checked after release` heading at the end of the story, worded
+     as the check that person makes. The merge gate does not hold the change for it.
+   - It fails otherwise: set aside a question for the author. Ask for exactly what is missing and
+     where it could come from (for example, "an anonymised sample of ten rows from the orders
+     table"), and offer the other answer: "or confirm that a person checks this after release".
+     Never guess the data, and never invent a fixture that stands in for it.
 
 5. Load `@humanizer` and prepare the complete replacement issue body as valid Markdown.
 
@@ -718,7 +738,8 @@ timeout-minutes: 40
     final payload, when you are ready to commit to the outcome.
 
     **Questions remain.** You set aside one or more questions for the author that the codebase
-    could not answer. Leave the body unchanged. Call `add_comment` once, with
+    could not answer, including information a criterion needs that nothing here supplies (step 5's
+    check). Leave the body unchanged. Call `add_comment` once, with
     `item_number: ${{ inputs.issue-number }}` and a body of:
    1. `${{ env.REFINE_MARKER }}`
    2. `${{ env.SAFE_OUTPUT_COMMENT_PREFIX }}`
