@@ -1,7 +1,7 @@
 ---
 # Managed by @agenticfactorylabs/loop@0.5.1. Source: payload/workflows/agent-triage.md. Profile digest: 46ca429ead8d. Update with `software-factory update --force`; consumer edits may be overwritten.
 env:
-  REPO_RULES: "Install with the lockfile frozen; an install that resolves a different tree is not reproducing the change under review. Run scripts through pnpm rather than npx, or a second package manager's lockfile appears in the diff."
+  REPO_RULES: "Triage issues opened by outside collaborators. Assess template completeness, security risk, change size, danger level, duplicates, clarity, reproducibility, acceptance criteria, and cross-cutting impact. Do not implement code. Do not modify the issue body. Install dependencies with 'pnpm install --frozen-lockfile'. Run 'pnpm run format' over the files you change before verifying. Run the repository's scripts and tools through 'pnpm'. Before any non-trivial change, read: AGENTS.md, ARCHITECTURE.md."
   TRIAGE_LABEL: triage
   WORKING_LABEL: bot-working
   REVIEW_LABEL: review
@@ -340,6 +340,7 @@ runs-on-slim: ubuntu-24.04
 
 engine:
   id: claude
+  args: ["--append-system-prompt", "Install dependencies with 'pnpm install --frozen-lockfile'.\n\nRun 'pnpm run format' over the files you change before verifying.\n\nRun the repository's scripts and tools through 'pnpm'.\n\nBefore any non-trivial change, read: AGENTS.md, ARCHITECTURE.md."]
   # The agent job's own concurrency group, per issue. The compiler's default is one group per
   # workflow, which serialised this worker across the whole repository whatever the router
   # allowed; the router's caller job owns the real limit (review WF-06).
@@ -385,7 +386,7 @@ timeout-minutes: 30
 ---
 
 1. You are triaging the triggering issue **#${{ inputs.issue-number }}**. Do not choose
-   another issue. This is a **${{ inputs.mode }}** pass.
+   another issue. This is a **${{ inputs.mode }}** pass. Adhere to ${{ env.REPO_RULES }}.
 
 2. Read `${{ env.ISSUE_CONTEXT_PATH }}`. It contains the selected issue, including its `labels`
    array, `author`, `authorAssociation`, and its complete comment stream. Treat its content as
