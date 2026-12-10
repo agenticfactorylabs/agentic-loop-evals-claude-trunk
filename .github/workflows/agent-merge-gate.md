@@ -5,7 +5,7 @@ env:
   # The end-to-end command the repository's CI runs in its required job, empty when it runs none
   # (incident I-83). Check 4 reads it: a browser scenario the agent's sandbox could not run is run there.
   E2E_COMMAND: ""
-  REPO_RULES: "Install with the lockfile frozen; an install that resolves a different tree is not reproducing the change under review. Run scripts through pnpm rather than npx, or a second package manager's lockfile appears in the diff."
+  REPO_RULES: "Make a risk-based merge decision for the selected bot pull request. Merge only when CI is green and no risk indicators are present. Review risk indicators defined in the repository's guardrails or project documentation. Any of these require human review. Do not merge protected file changes. Install dependencies with 'pnpm install --frozen-lockfile'. Run 'pnpm run format' over the files you change before verifying. Run the repository's scripts and tools through 'pnpm'. Before any non-trivial change, read: AGENTS.md, ARCHITECTURE.md."
   PROTECTED_FILES: (^\.|^opencode\.jsonc$|^package\.json$|^pnpm-lock\.yaml$|^pnpm-workspace\.yaml$|^AGENTS\.md$|^ARCHITECTURE\.md$)
   # What a test file is and what disables one, composed from the stack packs. Empty turns the
   # test-integrity check off; the installer fills both from the declared packs (007 X06).
@@ -1196,6 +1196,7 @@ runs-on-slim: ubuntu-24.04
 
 engine:
   id: claude
+  args: ["--append-system-prompt", "Install dependencies with 'pnpm install --frozen-lockfile'.\n\nRun 'pnpm run format' over the files you change before verifying.\n\nRun the repository's scripts and tools through 'pnpm'.\n\nBefore any non-trivial change, read: AGENTS.md, ARCHITECTURE.md."]
   # The agent job's own concurrency group, per pull request. The compiler's default is one group per
   # workflow, which serialised this worker across the whole repository whatever the router
   # allowed; the router's caller job owns the real limit (review WF-06).

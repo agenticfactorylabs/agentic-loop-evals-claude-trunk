@@ -5,6 +5,7 @@ env:
   GIT_AUTHOR_EMAIL: "agenticfactorylabs-loop[bot]@users.noreply.github.com"
   GIT_COMMITTER_NAME: "agenticfactorylabs-loop[bot]"
   GIT_COMMITTER_EMAIL: "agenticfactorylabs-loop[bot]@users.noreply.github.com"
+  REPO_RULES: "Write release notes only from the commit log you are given. Do not invent changes, and do not bump, tag, commit or push anything yourself. Install dependencies with 'pnpm install --frozen-lockfile'. Run 'pnpm run format' over the files you change before verifying. Run the repository's scripts and tools through 'pnpm'. Before any non-trivial change, read: AGENTS.md, ARCHITECTURE.md."
   # Where the current version is read from and, except for git-tag, written to:
   # package-manifest, git-tag, python-project or none. Under none nothing is
   # bumped or tagged and the notes go to the step summary (FR-016).
@@ -41,6 +42,7 @@ engine:
   # router's caller job has no group of its own, so this default is the only thing keeping two
   # releases from writing one version at once.
   id: claude
+  args: ["--append-system-prompt", "Install dependencies with 'pnpm install --frozen-lockfile'.\n\nRun 'pnpm run format' over the files you change before verifying.\n\nRun the repository's scripts and tools through 'pnpm'.\n\nBefore any non-trivial change, read: AGENTS.md, ARCHITECTURE.md."]
 model: claude-sonnet-5
 
 max-turns: 100
@@ -172,8 +174,8 @@ jobs:
 
 ---
 
-1. Read `/tmp/gh-aw/agent/git-log.txt`. It contains the commit log since the last
-   tag (or the last 50 commits if no tag exists).
+1. Adhere to ${{ env.REPO_RULES }}. Read `/tmp/gh-aw/agent/git-log.txt`. It contains the
+   commit log since the last tag (or the last 50 commits if no tag exists).
 
 2. Read `/tmp/gh-aw/agent/current-version.txt` for the current version.
 
