@@ -16,6 +16,8 @@ llm:
   routes:
     triage:
       model: claude-haiku-4-5
+    audit:
+      model: claude-sonnet-5-5
 bot:
   appLogin: "agenticfactorylabs-loop[bot]"
   gitIdentity: "agenticfactorylabs-loop[bot]"

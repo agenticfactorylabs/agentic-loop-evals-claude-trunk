@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/audit/start-loop-audit/start-loop-audit.sh. Profile digest: 65284ee1db46. Update with `software-factory update --force`; consumer edits may be overwritten.
+# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/audit/start-loop-audit/start-loop-audit.sh. Profile digest: ff7741ee1191. Update with `software-factory update --force`; consumer edits may be overwritten.
 #
 # Start the loop-health audit from the belt when the collector's facts warrant it (feature 015
 # FR-020, FR-021, FR-027, contracts/loop-health.md "Trigger"). The collector
