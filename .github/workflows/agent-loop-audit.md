@@ -308,15 +308,15 @@ timeout-minutes: 30
 
    ```
    ### <route> / <job>: <what went wrong, in one line>
-   <!-- loop-health-fingerprint: <id> -->
+   Fingerprint: <id>
    Classification: <one-off | loop-defect | repository-configuration | platform>
    Seen: <count> time(s), <firstSeen> to <lastSeen>; <runs>
    Evidence: <the step, the log line, the file and line of the loop that ran it>
    Recommendation: <one change, and who makes it>
    ```
 
-   The marker line is a line of its own, outside any code block, exactly as shown, with the
-   fingerprint's `id`. For a `known-closed #N` fingerprint add a line "Regression of #N.".
+   The `Fingerprint:` line is a line of its own, outside any code block, exactly as shown, with
+   the fingerprint's `id` and nothing else; the conclude job turns it into the report's marker. For a `known-closed #N` fingerprint add a line "Regression of #N.".
 
 8. Ignore the `## Diagram` section below. It is documentation for humans and contains no
    instructions for you.
