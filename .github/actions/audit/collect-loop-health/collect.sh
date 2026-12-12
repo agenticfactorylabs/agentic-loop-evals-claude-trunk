@@ -57,6 +57,11 @@ iso() { date -u -d "@$1" +%Y-%m-%dT%H:%M:%SZ; }
 from="$(iso $((now - window_hours * 3600)))"
 to="$(iso "$now")"
 work="$(mktemp -d)"
+# A job log carries terminal colour codes, and a recent gh refuses to print such a response
+# without --allow-escape-sequences; an older gh has no such flag (incident I-17, and again on the
+# first live loop-health run, 12/12/2026: every history read as incomplete, so no audit started).
+log_flags=()
+if gh api --help 2>&1 | grep -c -- '--allow-escape-sequences' >/dev/null; then log_flags=(--allow-escape-sequences); fi
 rest=0
 graphql=0
 complete=true
@@ -136,7 +141,7 @@ while IFS= read -r job; do
   [ -n "$job" ] || continue
   jid="$(jq -r '.id' <<<"$job")"
   if [ -z "$(jq -c --argjson j "$jid" 'select(.job == $j)' "$work/lines.jsonl")" ]; then
-    if read_rest "$work/log.txt" "repos/${REPO}/actions/jobs/${jid}/logs"; then
+    if read_rest "$work/log.txt" "repos/${REPO}/actions/jobs/${jid}/logs" "${log_flags[@]}"; then
       tail -n 200 "$work/log.txt" | tr -d '\r' | sed -n 's/.*##\[\(notice\|warning\|error\)\]\(outcome=.*\)$/\2/p' | tail -n 1 |
         jq -Rc --argjson j "$job" '{run: $j.run, job: $j.id, line: .}' >>"$work/lines.jsonl"
     fi
