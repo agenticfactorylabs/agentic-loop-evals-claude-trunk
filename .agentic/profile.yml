@@ -13,6 +13,9 @@ llm:
   engine: claude
   model: claude-sonnet-5
   secret: ANTHROPIC_API_KEY
+  routes:
+    triage:
+      model: claude-haiku-4-5
 bot:
   appLogin: "agenticfactorylabs-loop[bot]"
   gitIdentity: "agenticfactorylabs-loop[bot]"
