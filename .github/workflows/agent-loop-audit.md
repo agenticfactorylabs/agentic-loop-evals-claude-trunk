@@ -1,5 +1,5 @@
 ---
-# Managed by @software-factory-dev/loop@0.5.1. Source: payload/workflows/agent-loop-audit.md. Profile digest: af645697a00e. Update with `software-factory update --force`; consumer edits may be overwritten.
+# Managed by @software-factory-dev/loop@0.5.1. Source: payload/workflows/agent-loop-audit.md. Profile digest: 65284ee1db46. Update with `software-factory update --force`; consumer edits may be overwritten.
 env:
   REPO_RULES: "Read-only audit of the loop itself. Judge the facts the collector gathered; never re-run, cancel, relabel, merge, close or comment on anything, and never re-derive a fact the facts file holds. Do not modify files, commit, push, or run write operations. Install dependencies with 'pnpm install --frozen-lockfile'. Run 'pnpm run format' over the files you change before verifying. Run the repository's scripts and tools through 'pnpm'. Before any non-trivial change, read: AGENTS.md, ARCHITECTURE.md."
   LOOP_HEALTH_PATH: /tmp/gh-aw/agent/loop-health.json

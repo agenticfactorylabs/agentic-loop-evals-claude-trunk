@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/belt/sweeps/sweep-bot-pull-requests.sh. Profile digest: af645697a00e. Update with `software-factory update --force`; consumer edits may be overwritten.
+# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/belt/sweeps/sweep-bot-pull-requests.sh. Profile digest: 65284ee1db46. Update with `software-factory update --force`; consumer edits may be overwritten.
 #
 # The belt's pull request sweep (moved out of the router's inline script, FR-174): for
 # every open, non-draft bot pull request on this repository, approve its CI runs that wait for
