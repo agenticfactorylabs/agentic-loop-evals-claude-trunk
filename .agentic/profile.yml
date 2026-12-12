@@ -17,7 +17,7 @@ llm:
     triage:
       model: claude-haiku-4-5
     audit:
-      model: claude-sonnet-5-5
+      model: claude-opus-5-5
     loop-audit:
       model: claude-sonnet-5-5
 bot:
