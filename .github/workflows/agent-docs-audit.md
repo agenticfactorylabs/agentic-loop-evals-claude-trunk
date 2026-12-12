@@ -1,5 +1,5 @@
 ---
-# Managed by @agenticfactorylabs/loop@0.5.1. Source: payload/workflows/agent-docs-audit.md. Profile digest: 9c8c191a39ec. Update with `software-factory update --force`; consumer edits may be overwritten.
+# Managed by @software-factory-dev/loop@0.5.1. Source: payload/workflows/agent-docs-audit.md. Profile digest: af645697a00e. Update with `software-factory update --force`; consumer edits may be overwritten.
 env:
   REPO_RULES: "Read-only documentation audit. Report only documentation that is demonstrably out of step with the repository: links to files that are gone, paths that no longer exist, commands, settings and behaviour the code no longer has. Do not modify files, commit, push, or run write operations. Install dependencies with 'pnpm install --frozen-lockfile'. Run 'pnpm run format' over the files you change before verifying. Run the repository's scripts and tools through 'pnpm'. Before any non-trivial change, read: AGENTS.md, ARCHITECTURE.md."
   PLAN_STORY_SKILL: plan-story

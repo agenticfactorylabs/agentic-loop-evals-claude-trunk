@@ -1,5 +1,5 @@
 ---
-# Managed by @agenticfactorylabs/loop@0.5.1. Source: payload/workflows/agent-audit.md. Profile digest: 9c8c191a39ec. Update with `software-factory update --force`; consumer edits may be overwritten.
+# Managed by @software-factory-dev/loop@0.5.1. Source: payload/workflows/agent-audit.md. Profile digest: af645697a00e. Update with `software-factory update --force`; consumer edits may be overwritten.
 env:
   REPO_RULES: "Read-only repository audit. Report only reproducible, actionable defects with evidence. Look for: architectural layer violations, missing tests, security gaps, performance issues, and documentation drift. Do not modify files, commit, push, or run write operations. Install dependencies with 'pnpm install --frozen-lockfile'. Run 'pnpm run format' over the files you change before verifying. Run the repository's scripts and tools through 'pnpm'. Before any non-trivial change, read: AGENTS.md, ARCHITECTURE.md."
   REPO_AUDIT_SKILL: repo-audit
@@ -17,8 +17,8 @@ env:
   ARCH_IMPORT_RESOLVE: "relative-path"
   ARCH_TEST_FILES: "([.](test|spec)[.][cm]?[jt]sx?$|(^|/)__tests__/)"
   ARCH_GENERATED_FILES: ""
-  ARCH_LAYERS: ""
-  ARCH_MODULE_DEPTH: ""
+  ARCH_LAYERS: "web=(^src/web/.*$)>domain,shared %% domain=(^src/domain/.*$)>shared %% shared=(^src/shared/.*$)>"
+  ARCH_MODULE_DEPTH: "2"
   ARCH_MODULE_ROOTS: "."
   ARCH_CHURN_DAYS: "90"
   ARCH_MAX_FACTS: "50"

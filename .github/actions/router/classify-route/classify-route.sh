@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Managed by @agenticfactorylabs/loop@0.5.1. Source: payload/actions/router/classify-route/classify-route.sh. Profile digest: 9c8c191a39ec. Update with `software-factory update --force`; consumer edits may be overwritten.
+# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/router/classify-route/classify-route.sh. Profile digest: af645697a00e. Update with `software-factory update --force`; consumer edits may be overwritten.
 # Classify one GitHub event into exactly one route. Pure: no network, no gh calls, so
 # verify-route-matrix.sh can source this file and exercise the same code the router runs.
 #
@@ -48,6 +48,7 @@ readonly BELT_CRON="23 * * * *"
 # The sixth, and switched off by the same fact: a repository with one branch has no stage
 # that can fall behind another, so there is nothing to carry back down (FR-079).
 # The loop-health audit's weekly backstop (feature 015 FR-022), with its route.
+readonly LOOP_AUDIT_CRON="37 2 * * 1"
 # Whether the merge gate also assesses people's pull requests, advise-only (feature 007 X11,
 # FR-027). A failed CI run already reaches the gate whoever opened the pull request; with this
 # on, a green one on a person's pull request does too.
@@ -307,6 +308,7 @@ classify_route() {
 
     schedule)
       trigger_kind="scheduled"
+      [ "${SCHEDULE:-}" != "53 5 * * *" ] || SCHEDULE="${BELT_CRON:-}" # dormantRate (feature 015)
       # One shape for all six, because any of them may be absent: a `case` on a constant that
       # does not exist matches the empty string, so a silenced clock would answer for a
       # schedule with no value at all. Each is compared only when it has one.
