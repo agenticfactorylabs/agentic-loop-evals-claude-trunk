@@ -1,5 +1,5 @@
 ---
-# Managed by @agenticfactorylabs/loop@0.5.1. Source: payload/workflows/agent-merge-gate.md. Profile digest: 46ca429ead8d. Update with `software-factory update --force`; consumer edits may be overwritten.
+# Managed by @agenticfactorylabs/loop@0.5.1. Source: payload/workflows/agent-merge-gate.md. Profile digest: 9c8c191a39ec. Update with `software-factory update --force`; consumer edits may be overwritten.
 env:
   VERIFY_COMMANDS: "pnpm install --frozen-lockfile && pnpm run build && pnpm run test"
   # The end-to-end command the repository's CI runs in its required job, empty when it runs none
@@ -1216,6 +1216,11 @@ engine:
     group: "gh-aw-merge-gate-${{ inputs.pr-number }}"
     cancel-in-progress: false
 model: claude-sonnet-5
+# This route's model host (feature 015 US1): each route may run its own engine and provider, so
+# the host is the route's, merged with every other host the shared defaults allow.
+network:
+  allowed:
+    - api.anthropic.com
 
 max-turns: 300
 max-turn-cache-misses: 3000
