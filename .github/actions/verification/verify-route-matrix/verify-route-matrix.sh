@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Managed by @agenticfactorylabs/loop@0.5.1. Source: payload/actions/verification/verify-route-matrix/verify-route-matrix.sh. Profile digest: 9c8c191a39ec. Update with `software-factory update --force`; consumer edits may be overwritten.
+# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/verification/verify-route-matrix/verify-route-matrix.sh. Profile digest: af645697a00e. Update with `software-factory update --force`; consumer edits may be overwritten.
 # Exercise the router's real classifier. This sources classify-route.sh rather than
 # restating it, so a change to the route table cannot pass here by being copied twice.
 #
@@ -42,18 +42,6 @@ FAIL=0
 # A partial install projects its route selection here and into the two route loops and the
 # exclusion check below. The package marks each place with a route-matrix comment line, which
 # every install removes (007 T220).
-# Projected route selection.
-# Written by @agenticfactorylabs/loop at install time. The candidate
-# lists come from this file, so a route the catalogue does not name yet stays
-# asserted; the selection below is the only part an install changes.
-# shellcheck disable=SC2034 # read back by the next install's projection
-ROUTE_CANDIDATES="refine implement triage apply-review merge-gate audit docs-audit loop-audit"
-# shellcheck disable=SC2034 # read back by the next install's projection
-HUMAN_ROUTE_CANDIDATES="refine implement apply-review"
-UNCONDITIONAL_ROUTES="bot-approve audit-close cleanup-artifacts belt validate doctor release ci-break base-churn"
-SELECTED_ROUTES="refine implement triage apply-review merge-gate audit docs-audit"
-SELECTED_HUMAN_ROUTES="refine implement apply-review"
-EXCLUDED_ROUTES="loop-audit"
 
 # Classify one event and read a single field out of the result.
 route_field() {
@@ -1406,7 +1394,7 @@ fi
 # label must pass the authorize gate, or anyone able to comment can start a model run that
 # writes code. Asserted here because removing the gate would otherwise be a silent, one-line
 # change that nothing fails on.
-for route in $SELECTED_HUMAN_ROUTES; do
+for route in refine implement apply-review; do
   if grep -qE "route == '${route}'.*needs\.authorize\.outputs\.trusted == 'true'" "$ROUTER_YML"; then
     PASS=$((PASS + 1))
   else
@@ -1430,7 +1418,8 @@ if [ -f "${GITHUB_DIR}/workflows/agent-triage.md" ]; then
   fi
 fi
 
-for route in $SELECTED_ROUTES $UNCONDITIONAL_ROUTES; do
+for route in refine implement triage apply-review merge-gate audit bot-approve \
+  audit-close cleanup-artifacts belt validate doctor release ci-break base-churn docs-audit loop-audit; do
   if grep -q "route == '${route}'" "$ROUTER_YML"; then
     PASS=$((PASS + 1))
   else
@@ -2164,17 +2153,6 @@ else
     { BUDGET_OK=0; echo "FAIL: with no weekly budget the classify job's route is not the classifier's own (015 FR-011)" >&2; }
 fi
 if [ "$BUDGET_OK" -eq 1 ]; then PASS=$((PASS + 1)); else FAIL=$((FAIL + 1)); fi
-
-# A route this repository did not select must be gone from the router, not
-# merely unasserted: leaving it would let an unselected worker be called.
-for route in $EXCLUDED_ROUTES; do
-  if grep -q "route == '${route}'" "$ROUTER_YML"; then
-    FAIL=$((FAIL + 1))
-    echo "FAIL: excluded route '${route}' is still in work-router.yml" >&2
-  else
-    PASS=$((PASS + 1))
-  fi
-done
 
 echo
 if [ "$FAIL" -eq 0 ]; then

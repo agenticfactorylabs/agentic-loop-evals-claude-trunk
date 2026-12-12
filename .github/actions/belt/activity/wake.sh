@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Managed by @agenticfactorylabs/loop@0.5.1. Source: payload/actions/belt/activity/wake.sh. Profile digest: 9c8c191a39ec. Update with `software-factory update --force`; consumer edits may be overwritten.
+# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/belt/activity/wake.sh. Profile digest: af645697a00e. Update with `software-factory update --force`; consumer edits may be overwritten.
 #
 # Wake a quiet or dormant repository on work (feature 015 FR-036, contracts/activity-state.md).
 # The router runs this before handling a work event, guarded so an active repository whose

@@ -46,6 +46,9 @@ release:
   versionSource: git-tag
 audit:
   cronSlot: 3
+  architecture:
+    layers: [{"name": "web", "paths": ["src/web/**"], "mayImport": ["domain", "shared"]}, {"name": "domain", "paths": ["src/domain/**"], "mayImport": ["shared"]}, {"name": "shared", "paths": ["src/shared/**"], "mayImport": []}]
+    moduleDepth: 2
 crons:
   audit: off
   auditClose: off
@@ -82,3 +85,16 @@ estimation:
   scale: ["1", "2", "3", "5", "8", "13", "21"]
   labelPrefix: sp-
   unitWording: "points"
+
+budgets:
+  weekly:
+    triage:
+      credits: 100000
+
+loopAudit:
+  enabled: true
+
+dormancy:
+  enabled: true
+  dormantRate:
+    belt: "53 5 * * *"
