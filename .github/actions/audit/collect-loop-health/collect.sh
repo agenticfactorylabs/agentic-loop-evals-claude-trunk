@@ -207,7 +207,10 @@ jq -n \
     "missing-required-label", "issue-closed", "nothing-to-sweep", "stages-aligned", "ci-recovered", "no-churn",
     "churn-already-reported", "digest-current", "docs-audit-not-due", "nothing-changed", "budget-spent",
     "loop-audit-not-warranted", "loop-audit-cooling", "loop-audit-backpressure", "quiet", "dormant", "advised", "no-verdict",
-    "blocked", "acted", "dispatched");
+    "blocked", "acted", "dispatched",
+    # nudge-belt runs in every router run, agent runs included, and declines when a belt is recent:
+    # routine, which the first live loop-health audit reported as a stall (T040, 12/12/2026).
+    "belt-recent");
   def parse_line: capture("^outcome=(?<outcome>[a-z-]+) route=(?<route>[^ ]+) subject=(?<subject>[^ ]+) reason=(?<reason>[a-z-]+)") // null;
   def route_of($name): ($name | (capture("^call-(?<r>[a-z-]+) /")? | .r)) // ($name | split(" / ")[0]);
   def job_of($name): ($name | split(" / ") | last);
@@ -257,7 +260,8 @@ jq -n \
     ((($repo.issues.nodes // []) + $prs)[] | select((.state // "OPEN") == "OPEN") | . as $i
       | select([.labels.nodes[].name] | index($review)) | label_age($i; $review) as $age
       | select($age != null and $age >= $personMinutes)
-      | {route: "-", job: "-", step: "-", reason: "parked-for-person", outcome: "alarm", at: $to, url: "#\(.number)", minutes: $age}),
+      # Each parked item is its own fingerprint, so a new park is new and a lasting one is known.
+      | {route: "-", job: "-", step: "#\(.number)", reason: "parked-for-person", outcome: "alarm", at: $to, url: "#\(.number)", minutes: $age}),
     # f) A change waiting between stages for more than a day.
     (($repo.issues.nodes // [])[] | . as $i | [.labels.nodes[].name | select(is_merged_stage)] as $m | select($m | length > 0)
       | ([$m[] | label_age($i; .)] | map(select(. != null)) | min) as $age
@@ -327,7 +331,10 @@ jq --slurpfile ids "$work/ids.json" --argjson recurAt "$recur_at" '
   | ($items | sort_by(-.count, .id)) as $items
   | ([$items[] | select(.seen == "new" and (.outcome | IN("failed", "handed-to-person", "stall")))] | map("new \(.outcome) fingerprint \(.id) (\(.reason))")) as $new
   | ([$items[] | select((.seen | startswith("known-open") | not) and .seen != "new" and .count >= $recurAt)] | map("fingerprint \(.id) recurred \(.count) times")) as $recur
-  | ([$items[] | select(.outcome == "alarm" and (.seen | startswith("known-open") | not))] | map("alarm \(.reason) (\(.id))")) as $alarm
+  # An alarm starts the agent when it is new. One the agent has already judged (known-unreported)
+  # starts nothing more: while one item waited for a person, every belt past the cooldown started
+  # an audit that filed nothing, four a day for as long as it waited (live check T040, 12/12/2026).
+  | ([$items[] | select(.outcome == "alarm" and .seen == "new")] | map("alarm \(.reason) (\(.id))")) as $alarm
   | ($new + $recur + $alarm) as $why
   | {window, complete, reads,
      fingerprints: {total: ($items | length), items: $items[:40]},
