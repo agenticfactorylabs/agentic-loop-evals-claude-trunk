@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/lib/loop-state/write-state.sh. Profile digest: ff7741ee1191. Update with `software-factory update --force`; consumer edits may be overwritten.
+# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/lib/loop-state/write-state.sh. Profile digest: 810f2e97ba49. Update with `software-factory update --force`; consumer edits may be overwritten.
 #
 # Rewrite one named marker block of the loop's state issue (feature 015 FR-135), opening the
 # issue when there is none. The block is every `<!-- BLOCK: value -->` line; VALUES, one per

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/audit/collect-architecture/collect.sh. Profile digest: ff7741ee1191. Update with `software-factory update --force`; consumer edits may be overwritten.
+# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/audit/collect-architecture/collect.sh. Profile digest: 810f2e97ba49. Update with `software-factory update --force`; consumer edits may be overwritten.
 #
 # The code audit's architecture facts, computed before its agent starts (feature 015 FR-014,
 # contracts/architecture-scan.md). Stack-blind: every fact about a language comes from the stack

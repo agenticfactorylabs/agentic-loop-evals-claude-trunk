@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/stages/update-changelog/update-changelog.sh. Profile digest: ff7741ee1191. Update with `software-factory update --force`; consumer edits may be overwritten.
+# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/stages/update-changelog/update-changelog.sh. Profile digest: 810f2e97ba49. Update with `software-factory update --force`; consumer edits may be overwritten.
 #
 # Prepend a changelog entry for a landed change and commit it onto the branch the caller is
 # already on. No push: the caller pushes it with the rest of the promotion, so one branch,

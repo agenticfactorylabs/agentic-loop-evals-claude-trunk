@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/belt/sweeps/close-recovered-ci-breaks.sh. Profile digest: ff7741ee1191. Update with `software-factory update --force`; consumer edits may be overwritten.
+# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/belt/sweeps/close-recovered-ci-breaks.sh. Profile digest: 810f2e97ba49. Update with `software-factory update --force`; consumer edits may be overwritten.
 #
 # The belt's sweep for CI breaks that are over: an open ci-break issue whose branch has passed CI
 # since the run it was opened for. Nothing closed one before: the issue's own pull request closes

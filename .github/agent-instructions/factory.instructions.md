@@ -1,4 +1,4 @@
-<!-- Managed by @software-factory-dev/loop@0.5.1. Source: payload/templates/agent-instructions/factory.instructions.md. Profile digest: ff7741ee1191. Update with `software-factory update --force`; consumer edits may be overwritten. -->
+<!-- Managed by @software-factory-dev/loop@0.5.1. Source: payload/templates/agent-instructions/factory.instructions.md. Profile digest: 810f2e97ba49. Update with `software-factory update --force`; consumer edits may be overwritten. -->
 
 Install dependencies with 'pnpm install --frozen-lockfile'.
 

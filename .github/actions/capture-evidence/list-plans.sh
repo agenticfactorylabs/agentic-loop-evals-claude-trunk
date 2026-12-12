@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/capture-evidence/list-plans.sh. Profile digest: ff7741ee1191. Update with `software-factory update --force`; consumer edits may be overwritten.
+# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/capture-evidence/list-plans.sh. Profile digest: 810f2e97ba49. Update with `software-factory update --force`; consumer edits may be overwritten.
 #
 # The verification plans a pull request added or changed (feature 009 FR-027): the agent kit's
 # `plan-verification` writes one beside each change, as `verification-plan.md`. A pull request with
