@@ -1,3 +1,8 @@
-import { describeOrder } from "./order";
+import assert from "node:assert/strict";
+import { test } from "node:test";
 
-export const described = describeOrder({ id: "1", total: 3 });
+import { describeOrder } from "./order.ts";
+
+test("describes an order with its tax-inclusive total", () => {
+  assert.equal(describeOrder({ id: "1", total: 3 }), "1: 3.60");
+});

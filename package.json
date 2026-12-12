@@ -5,9 +5,9 @@
   "type": "module",
   "packageManager": "pnpm@10.30.3",
   "scripts": {
-    "build": "node --check src/duration.mjs",
-    "lint": "node --check src/duration.mjs && node --check test/duration.test.mjs",
-    "test": "node --test test/*.test.mjs",
+    "build": "node --check src/duration.mjs && node --check src/billing/tax.ts && node --check src/domain/order.ts && node --check src/shared/format.ts && node --check src/web/page.ts",
+    "lint": "node --check src/duration.mjs && node --check test/duration.test.mjs && node --check src/billing/tax.ts && node --check src/billing/tax.test.ts && node --check src/domain/order.ts && node --check src/domain/order.test.ts && node --check src/shared/format.ts && node --check src/shared/format.test.ts && node --check src/web/page.ts && node --check src/web/page.test.ts",
+    "test": "node --test",
     "preview": "node scripts/preview.mjs"
   }
 }
