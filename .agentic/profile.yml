@@ -19,7 +19,7 @@ llm:
     audit:
       model: claude-opus-5-5
     loop-audit:
-      model: claude-sonnet-5-5
+      model: claude-opus-5-5
 bot:
   appLogin: "agenticfactorylabs-loop[bot]"
   gitIdentity: "agenticfactorylabs-loop[bot]"

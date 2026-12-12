@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/gate/merge-gate/hand-failed-merge.sh. Profile digest: fcdad15ef1de. Update with `software-factory update --force`; consumer edits may be overwritten.
+# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/gate/merge-gate/hand-failed-merge.sh. Profile digest: 92d2285e03b7. Update with `software-factory update --force`; consumer edits may be overwritten.
 #
 # The gate decided to merge and the merge itself failed (FR-139). Its `merge` verdict is already
 # on the pull request and is newer than CI, so no sweep looks at the pull request again: without

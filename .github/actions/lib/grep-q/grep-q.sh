@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/lib/grep-q/grep-q.sh. Profile digest: fcdad15ef1de. Update with `software-factory update --force`; consumer edits may be overwritten.
+# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/lib/grep-q/grep-q.sh. Profile digest: 92d2285e03b7. Update with `software-factory update --force`; consumer edits may be overwritten.
 #
 # grep_q: `grep -q` that reads all of its input. Sourced, never run.
 #

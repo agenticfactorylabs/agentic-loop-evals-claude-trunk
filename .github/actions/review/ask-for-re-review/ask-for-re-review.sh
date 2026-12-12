@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/review/ask-for-re-review/ask-for-re-review.sh. Profile digest: fcdad15ef1de. Update with `software-factory update --force`; consumer edits may be overwritten.
+# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/review/ask-for-re-review/ask-for-re-review.sh. Profile digest: 92d2285e03b7. Update with `software-factory update --force`; consumer edits may be overwritten.
 #
 # After apply-review pushes a fix, ask the people whose change request still stands to look
 # again (feature 007 FR-121).
