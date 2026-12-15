@@ -1,5 +1,5 @@
-import { formatTotal } from "../shared/format";
-import { renderPage } from "../web/page";
+import { taxOn } from "../billing/tax.ts";
+import { formatTotal } from "../shared/format.ts";
 
 export interface Order {
   id: string;
@@ -7,5 +7,5 @@ export interface Order {
 }
 
 export function describeOrder(order: Order): string {
-  return `${order.id}: ${formatTotal(order.total)} ${renderPage(order).length}`;
+  return `${order.id}: ${formatTotal(order.total + taxOn(order.total))}`;
 }
