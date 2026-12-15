@@ -1,9 +1,9 @@
 ---
-# Managed by @agenticfactorylabs/loop@0.5.1. Source: payload/workflows/agent-apply-review.md. Profile digest: 92d2285e03b7. Update with `software-factory update --force`; consumer edits may be overwritten.
+# Managed by @software-factory-dev/loop@0.5.1. Source: payload/workflows/agent-apply-review.md. Profile digest: e6f0b433df04. Update with `software-factory update --force`; consumer edits may be overwritten.
 env:
   # Printed by the prompt as the verification block. Consumers set their own commands.
   VERIFY_COMMANDS: "pnpm install --frozen-lockfile && pnpm run build && pnpm run test"
-  REPO_RULES: "Apply only actionable outstanding reviewer feedback to the selected bot pull request. Make minimal changes that address each comment. Preserve architecture and do not weaken tests. Run full verification after changes. Install dependencies with 'pnpm install --frozen-lockfile'. Run 'pnpm run format' over the files you change before verifying. Run the repository's scripts and tools through 'pnpm'. Before any non-trivial change, read: AGENTS.md, ARCHITECTURE.md."
+  REPO_RULES: "Apply only actionable outstanding reviewer feedback to the selected bot pull request. Make minimal changes that address each comment. Preserve architecture and do not weaken tests. Run full verification after changes. Install dependencies with 'pnpm install --frozen-lockfile'. Run 'pnpm run format' over the files you change before verifying. Run the repository's scripts and tools through 'pnpm'. Before any non-trivial change, read: AGENTS.md, ARCHITECTURE.md. Also read the rules learned from repeated review findings, .agents/learned-rules.md, if present."
   VERIFY_COMMANDS_SCOPED: "pnpm run lint"
   LINT_FIX_COMMAND: "pnpm run lint --fix"
   REPO_VERIFY_COMMAND: repo-verify
@@ -288,6 +288,14 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: .github/actions/outcome/record-outcome
+      - name: Read whether the done check gave up
+        id: stop-check
+        if: always()
+        # Never the reason a run fails: without the record the line just carries no note.
+        continue-on-error: true
+        uses: ./.github/actions/implement/read-stop-check
+        with:
+          artifact-name: ${{ needs.activation.outputs.artifact_prefix }}stop-check
       - name: Record the outcome
         if: always()
         uses: ./.github/actions/outcome/record-outcome
@@ -296,6 +304,7 @@ jobs:
           reason: ${{ steps.app-token.outcome == 'failure' && 'credential-refused' || steps.apply.outcome == 'failure' && 'review-requested' || needs.validate_output.outputs.outcome == 'implemented' && 'acted' || 'review-requested' }}
           route: apply-review
           subject: ${{ needs.subject.outputs.pr && format('#{0}', needs.subject.outputs.pr) || '-' }}
+          note: ${{ steps.stop-check.outputs.note }}
           detail: "${{ steps.app-token.outcome == 'failure' && 'The App token step failed: the App is not installed on this repository, or its ID or private-key secret is missing or wrong, so nothing after it ran.' || steps.apply.outcome == 'failure' && 'The change could not be applied to the pull request branch (the apply step says why); the issue carries the review label.' || needs.validate_output.outputs.outcome == 'implemented' && 'The review feedback was applied to the pull request branch.' || 'The feedback was not applied; the issue carries the review label and the reason.' }}"
   incomplete:
     needs: [activation, subject, agent, safe_outputs, validate_output]
@@ -371,7 +380,7 @@ runs-on-slim: ubuntu-24.04
 
 engine:
   id: claude
-  args: ["--settings", "/tmp/gh-aw/agent/claude-settings.json", "--append-system-prompt", "Install dependencies with 'pnpm install --frozen-lockfile'.\n\nRun 'pnpm run format' over the files you change before verifying.\n\nRun the repository's scripts and tools through 'pnpm'.\n\nBefore any non-trivial change, read: AGENTS.md, ARCHITECTURE.md."]
+  args: ["--settings", "/tmp/gh-aw/agent/claude-settings.json", "--append-system-prompt", "Install dependencies with 'pnpm install --frozen-lockfile'.\n\nRun 'pnpm run format' over the files you change before verifying.\n\nRun the repository's scripts and tools through 'pnpm'.\n\nBefore any non-trivial change, read: AGENTS.md, ARCHITECTURE.md.\n\nAlso read the rules learned from repeated review findings, .agents/learned-rules.md, if present."]
   # The agent job's own concurrency group, per pull request. The compiler's default is one group per
   # workflow, which serialised this worker across the whole repository whatever the router
   # allowed; the router's caller job owns the real limit (review WF-06).
@@ -398,6 +407,16 @@ checkout:
   fetch: ["*"]
   fetch-depth: 0
 
+post-steps:
+  # The done check's record that it gave up (feature 016 FR-020), for conclude's outcome line.
+  - name: Keep the done check's record
+    if: always()
+    uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
+    with:
+      name: ${{ needs.activation.outputs.artifact_prefix }}stop-check
+      path: /tmp/gh-aw/agent/verify-command.gave-up
+      if-no-files-found: ignore
+
 steps:
   # gh-aw checks out the router's ref. A dispatched apply-review started on main and could not
   # push its fix: Software Factory Manager #763, 09/12/2026 (incident I-90).
@@ -415,17 +434,48 @@ steps:
       output-path: ${{ env.ISSUE_CONTEXT_PATH }}
   # Under an engine with a stop hook the session cannot finish while the verify command fails;
   # it is refused three times at most, then may end, and the gate still checks CI (feature 007
-  # X10, FR-026). The settings file is the engine's; the hook is a managed script.
+  # X10, FR-026). One script under every engine that can refuse a stop, each handed it its own way,
+  # outside the checkout (feature 016 US3, contracts/done-check.md); the hook is a managed script.
   - name: Hand the verify command to the session's stop hook
     env:
       VERIFY: ${{ env.VERIFY_COMMANDS }}
+      STOP_HOOK: claude-settings
     run: |
       set -euo pipefail
       mkdir -p /tmp/gh-aw/agent
       printf '%s\n' "$VERIFY" > /tmp/gh-aw/agent/verify-command
-      cat > /tmp/gh-aw/agent/claude-settings.json <<'JSON'
+      hook="bash .github/actions/implement/verify-on-stop/verify-on-stop.sh"
+      case "$STOP_HOOK" in
+        claude-settings)
+          cat > /tmp/gh-aw/agent/claude-settings.json <<'JSON'
       {"hooks":{"Stop":[{"hooks":[{"type":"command","command":"bash .github/actions/implement/verify-on-stop/verify-on-stop.sh","timeout":1200}]}]}}
       JSON
+          ;;
+        copilot-hooks)
+          # Copilot reads a refusal as JSON on stdout; exit 2 is only a warning to it.
+          home="${COPILOT_HOME:-$HOME/.copilot}"
+          mkdir -p "$home/hooks"
+          jq -n --arg command "VERIFY_ON_STOP_FORMAT=json $hook" \
+            '{version: 1, hooks: {agentStop: [{type: "command", bash: $command, timeoutSec: 1200}]}}' \
+            > "$home/hooks/verify-on-stop.json"
+          ;;
+        codex-hooks)
+          home="${CODEX_HOME:-/tmp/gh-aw/mcp-config}"
+          mkdir -p "$home"
+          jq -n --arg command "$hook" '{hooks: {Stop: [{hooks: [{type: "command", command: $command, timeout: 1200}]}]}}' > "$home/hooks.json"
+          ;;
+        gemini-settings)
+          # Merged into what is there: the user-level settings may already carry other keys.
+          settings="$HOME/.gemini/settings.json"
+          mkdir -p "$HOME/.gemini"
+          [ -s "$settings" ] || echo '{}' > "$settings"
+          jq --arg command "$hook" \
+            '.hooks.AfterAgent = ((.hooks.AfterAgent // []) + [{hooks: [{type: "command", command: $command, timeout: 1200000}]}])' \
+            "$settings" > "$settings.new"
+          mv "$settings.new" "$settings"
+          ;;
+        *) echo "::warning::No stop hook is written for '$STOP_HOOK'." ;;
+      esac
   - name: Fetch the whole review conversation and the diff
     env:
       GH_TOKEN: ${{ github.token }}

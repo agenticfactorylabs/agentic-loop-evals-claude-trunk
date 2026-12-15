@@ -1,5 +1,5 @@
-# gh-aw-metadata: {"schema_version":"v4","frontmatter_hash":"76ccad92e722d12cb8a0511ca950d3bcceae836ad38a60204ac21d249e866c80","body_hash":"bc068214d3f37647236acd5460b8a1ae5fd67de7c66ec2b0e8c5bbad71330b80","compiler_version":"v1.4.8","strict":true,"agent_id":"claude","agent_model":"claude-sonnet-5","engine_versions":{"claude":"2.1.332"},"agent_image_runner":"ubuntu-24.04"}
-# gh-aw-manifest: {"version":1,"secrets":["ANTHROPIC_API_KEY","BOT_APP_ID","BOT_PRIVATE_KEY","COPILOT_GITHUB_TOKEN","GH_AW_DEFAULT_OTLP_ENDPOINT","GH_AW_DEFAULT_OTLP_HEADERS","GH_AW_GITHUB_MCP_SERVER_TOKEN","GH_AW_GITHUB_TOKEN","GITHUB_TOKEN"],"actions":[{"repo":"actions/checkout","sha":"3d3c42e5aac5ba805825da76410c181273ba90b1","version":"v7.0.1"},{"repo":"actions/create-github-app-token","sha":"bcd2ba49218906704ab6c1aa796996da409d3eb1","version":"v3.2.0"},{"repo":"actions/download-artifact","sha":"9000827ccba6bdab643e8b6fd33ac0654aef8333","version":"v8.0.2"},{"repo":"actions/github-script","sha":"3a2844b7e9c422d3c10d287c895573f7108da1b3","version":"v9.0.0"},{"repo":"actions/setup-node","sha":"820762786026740c76f36085b0efc47a31fe5020","version":"820762786026740c76f36085b0efc47a31fe5020"},{"repo":"actions/setup-node","sha":"8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce","version":"v7.2.0"},{"repo":"actions/upload-artifact","sha":"cf430e030ddbb5b0abf93d22962f4752f3646cd9","version":"v7.0.2"},{"repo":"github/gh-aw-actions/setup","sha":"77d9990c6365a3aec005be071518ac236abafce5","version":"v1.4.8"},{"repo":"pnpm/action-setup","sha":"ea17c68df8912ef543352723c149a84f56e3d413","version":"ea17c68df8912ef543352723c149a84f56e3d413"}],"containers":[{"image":"ghcr.io/github/gh-aw-firewall/agent:0.29.23","digest":"sha256:eadd6294db82f613ec5be5a5c281c7ca9860aed389b4ce9cd61a7e635d156709","pinned_image":"ghcr.io/github/gh-aw-firewall/agent:0.29.23@sha256:eadd6294db82f613ec5be5a5c281c7ca9860aed389b4ce9cd61a7e635d156709"},{"image":"ghcr.io/github/gh-aw-firewall/api-proxy:0.29.23","digest":"sha256:d108c634a496c11cc62f579b0e05ef47295e91ae97cfeec9ae6b9798dfdc0347","pinned_image":"ghcr.io/github/gh-aw-firewall/api-proxy:0.29.23@sha256:d108c634a496c11cc62f579b0e05ef47295e91ae97cfeec9ae6b9798dfdc0347"},{"image":"ghcr.io/github/gh-aw-firewall/squid:0.29.23","digest":"sha256:b19f240211cbdeee913165252b91078a5dd1118c25292365ef5dea343adcc6f2","pinned_image":"ghcr.io/github/gh-aw-firewall/squid:0.29.23@sha256:b19f240211cbdeee913165252b91078a5dd1118c25292365ef5dea343adcc6f2"},{"image":"ghcr.io/github/gh-aw-mcpg:v0.5.17","digest":"sha256:729e3f7660f5111f89141e4f1797b3a96020cbcd581978482fb072e78e69a343","pinned_image":"ghcr.io/github/gh-aw-mcpg:v0.5.17@sha256:729e3f7660f5111f89141e4f1797b3a96020cbcd581978482fb072e78e69a343"},{"image":"ghcr.io/github/gh-aw-node","digest":"sha256:1ee08ba84b321ff231ca905b73e6e7da8f5fd177bcc6433a56631fce2b5a0f2f","pinned_image":"ghcr.io/github/gh-aw-node@sha256:1ee08ba84b321ff231ca905b73e6e7da8f5fd177bcc6433a56631fce2b5a0f2f"},{"image":"ghcr.io/github/github-mcp-server:v2.3.0","digest":"sha256:f8ee4dedc7d5c8cb32854ab91cc92a31c55a8a5510708cf8742e9f9427588ca6","pinned_image":"ghcr.io/github/github-mcp-server:v2.3.0@sha256:f8ee4dedc7d5c8cb32854ab91cc92a31c55a8a5510708cf8742e9f9427588ca6"}],"mcp_servers":[{"name":"github","tools":["get_commit","get_file_contents","get_latest_release","get_me","get_pull_request","get_pull_request_comments","get_pull_request_diff","get_pull_request_files","get_pull_request_review_comments","get_pull_request_reviews","get_pull_request_status","get_release_by_tag","get_tag","issue_read","list_branches","list_commits","list_issue_types","list_issues","list_pull_requests","list_releases","list_starred_repositories","list_tags","pull_request_read","search_code","search_issues","search_pull_requests","search_repositories"]},{"name":"safeoutputs","tools":["create_pull_request","noop","push_to_pull_request_branch","report_incomplete","report_missing_data","report_missing_tool"]}],"threat_detection":{"mode":"disabled"},"admission":false,"agent_metadata":{}}
+# gh-aw-metadata: {"schema_version":"v4","frontmatter_hash":"3a6e21d4e794bbbf30b94ae8b7a92d0f2b00bc304ed9d7c087d564b1b7416dac","body_hash":"bc068214d3f37647236acd5460b8a1ae5fd67de7c66ec2b0e8c5bbad71330b80","compiler_version":"v1.4.8","strict":true,"agent_id":"claude","agent_model":"claude-sonnet-5","engine_versions":{"claude":"2.1.332"},"agent_image_runner":"ubuntu-24.04"}
+# gh-aw-manifest: {"version":1,"secrets":["ANTHROPIC_API_KEY","BOT_APP_ID","BOT_PRIVATE_KEY","COPILOT_GITHUB_TOKEN","GH_AW_DEFAULT_OTLP_ENDPOINT","GH_AW_DEFAULT_OTLP_HEADERS","GH_AW_GITHUB_MCP_SERVER_TOKEN","GH_AW_GITHUB_TOKEN","GITHUB_TOKEN"],"actions":[{"repo":"actions/checkout","sha":"3d3c42e5aac5ba805825da76410c181273ba90b1","version":"v7.0.1"},{"repo":"actions/create-github-app-token","sha":"bcd2ba49218906704ab6c1aa796996da409d3eb1","version":"v3.2.0"},{"repo":"actions/download-artifact","sha":"9000827ccba6bdab643e8b6fd33ac0654aef8333","version":"v8.0.2"},{"repo":"actions/github-script","sha":"3a2844b7e9c422d3c10d287c895573f7108da1b3","version":"v9.0.0"},{"repo":"actions/setup-node","sha":"820762786026740c76f36085b0efc47a31fe5020","version":"820762786026740c76f36085b0efc47a31fe5020"},{"repo":"actions/setup-node","sha":"8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce","version":"v7.2.0"},{"repo":"actions/upload-artifact","sha":"330a01c490aca151604b8cf639adc76d48f6c5d4","version":"v5"},{"repo":"actions/upload-artifact","sha":"cf430e030ddbb5b0abf93d22962f4752f3646cd9","version":"v7.0.2"},{"repo":"github/gh-aw-actions/setup","sha":"77d9990c6365a3aec005be071518ac236abafce5","version":"v1.4.8"},{"repo":"pnpm/action-setup","sha":"ea17c68df8912ef543352723c149a84f56e3d413","version":"ea17c68df8912ef543352723c149a84f56e3d413"}],"containers":[{"image":"ghcr.io/github/gh-aw-firewall/agent:0.29.23","digest":"sha256:eadd6294db82f613ec5be5a5c281c7ca9860aed389b4ce9cd61a7e635d156709","pinned_image":"ghcr.io/github/gh-aw-firewall/agent:0.29.23@sha256:eadd6294db82f613ec5be5a5c281c7ca9860aed389b4ce9cd61a7e635d156709"},{"image":"ghcr.io/github/gh-aw-firewall/api-proxy:0.29.23","digest":"sha256:d108c634a496c11cc62f579b0e05ef47295e91ae97cfeec9ae6b9798dfdc0347","pinned_image":"ghcr.io/github/gh-aw-firewall/api-proxy:0.29.23@sha256:d108c634a496c11cc62f579b0e05ef47295e91ae97cfeec9ae6b9798dfdc0347"},{"image":"ghcr.io/github/gh-aw-firewall/squid:0.29.23","digest":"sha256:b19f240211cbdeee913165252b91078a5dd1118c25292365ef5dea343adcc6f2","pinned_image":"ghcr.io/github/gh-aw-firewall/squid:0.29.23@sha256:b19f240211cbdeee913165252b91078a5dd1118c25292365ef5dea343adcc6f2"},{"image":"ghcr.io/github/gh-aw-mcpg:v0.5.17","digest":"sha256:729e3f7660f5111f89141e4f1797b3a96020cbcd581978482fb072e78e69a343","pinned_image":"ghcr.io/github/gh-aw-mcpg:v0.5.17@sha256:729e3f7660f5111f89141e4f1797b3a96020cbcd581978482fb072e78e69a343"},{"image":"ghcr.io/github/gh-aw-node","digest":"sha256:1ee08ba84b321ff231ca905b73e6e7da8f5fd177bcc6433a56631fce2b5a0f2f","pinned_image":"ghcr.io/github/gh-aw-node@sha256:1ee08ba84b321ff231ca905b73e6e7da8f5fd177bcc6433a56631fce2b5a0f2f"},{"image":"ghcr.io/github/github-mcp-server:v2.3.0","digest":"sha256:f8ee4dedc7d5c8cb32854ab91cc92a31c55a8a5510708cf8742e9f9427588ca6","pinned_image":"ghcr.io/github/github-mcp-server:v2.3.0@sha256:f8ee4dedc7d5c8cb32854ab91cc92a31c55a8a5510708cf8742e9f9427588ca6"}],"mcp_servers":[{"name":"github","tools":["get_commit","get_file_contents","get_latest_release","get_me","get_pull_request","get_pull_request_comments","get_pull_request_diff","get_pull_request_files","get_pull_request_review_comments","get_pull_request_reviews","get_pull_request_status","get_release_by_tag","get_tag","issue_read","list_branches","list_commits","list_issue_types","list_issues","list_pull_requests","list_releases","list_starred_repositories","list_tags","pull_request_read","search_code","search_issues","search_pull_requests","search_repositories"]},{"name":"safeoutputs","tools":["create_pull_request","noop","push_to_pull_request_branch","report_incomplete","report_missing_data","report_missing_tool"]}],"threat_detection":{"mode":"disabled"},"admission":false,"agent_metadata":{}}
 # This file was automatically generated by gh-aw (v1.4.8). DO NOT EDIT. To debug this workflow, load the skill at https://github.com/github/gh-aw/blob/main/debug.md
 # post-processed by scripts/compile-agent-workflows.mjs; run it again and nothing changes
 #
@@ -97,6 +97,7 @@
 #   - actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
 #   - actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
 #   - actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+#   - actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
 #   - actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
 #   - github/gh-aw-actions/setup@77d9990c6365a3aec005be071518ac236abafce5 # v1.4.8
 #   - pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413
@@ -196,7 +197,7 @@ env:
   PR_PENDING_LABEL: pr-pending
   REFINE_LABEL: refine
   REFUSAL_SIGNATURE: billing_error|credit balance is too low|authentication_failed|invalid api key
-  REPO_RULES: "Implement only the selected issue. Follow the repository's own documentation and conventions, and do not weaken tests or bypass checks. Install dependencies with 'pnpm install --frozen-lockfile'. Run 'pnpm run format' over the files you change before verifying. Run the repository's scripts and tools through 'pnpm'. Before any non-trivial change, read: AGENTS.md, ARCHITECTURE.md."
+  REPO_RULES: "Implement only the selected issue. Follow the repository's own documentation and conventions, and do not weaken tests or bypass checks. Install dependencies with 'pnpm install --frozen-lockfile'. Run 'pnpm run format' over the files you change before verifying. Run the repository's scripts and tools through 'pnpm'. Before any non-trivial change, read: AGENTS.md, ARCHITECTURE.md. Also read the rules learned from repeated review findings, .agents/learned-rules.md, if present."
   REPO_VERIFY_SKILL: repo-verify
   RETRY_UNDER_MINUTES: "6"
   REVIEW_LABEL: review
@@ -1128,9 +1129,10 @@ jobs:
           output-path: ${{ env.ISSUE_CONTEXT_PATH }}
           token: ${{ github.token }}
       - env:
+          STOP_HOOK: claude-settings
           VERIFY: ${{ env.VERIFY_COMMANDS }}
         name: Hand the verify command to the session's stop hook
-        run: "set -euo pipefail\nmkdir -p /tmp/gh-aw/agent\nprintf '%s\\n' \"$VERIFY\" > /tmp/gh-aw/agent/verify-command\ncat > /tmp/gh-aw/agent/claude-settings.json <<'JSON'\n{\"hooks\":{\"Stop\":[{\"hooks\":[{\"type\":\"command\",\"command\":\"bash .github/actions/implement/verify-on-stop/verify-on-stop.sh\",\"timeout\":1200}]}]}}\nJSON"
+        run: "set -euo pipefail\nmkdir -p /tmp/gh-aw/agent\nprintf '%s\\n' \"$VERIFY\" > /tmp/gh-aw/agent/verify-command\nhook=\"bash .github/actions/implement/verify-on-stop/verify-on-stop.sh\"\ncase \"$STOP_HOOK\" in\n  claude-settings)\n    cat > /tmp/gh-aw/agent/claude-settings.json <<'JSON'\n{\"hooks\":{\"Stop\":[{\"hooks\":[{\"type\":\"command\",\"command\":\"bash .github/actions/implement/verify-on-stop/verify-on-stop.sh\",\"timeout\":1200}]}]}}\nJSON\n    ;;\n  copilot-hooks)\n    # Copilot reads a refusal as JSON on stdout; exit 2 is only a warning to it.\n    home=\"${COPILOT_HOME:-$HOME/.copilot}\"\n    mkdir -p \"$home/hooks\"\n    jq -n --arg command \"VERIFY_ON_STOP_FORMAT=json $hook\" \\\n      '{version: 1, hooks: {agentStop: [{type: \"command\", bash: $command, timeoutSec: 1200}]}}' \\\n      > \"$home/hooks/verify-on-stop.json\"\n    ;;\n  codex-hooks)\n    home=\"${CODEX_HOME:-/tmp/gh-aw/mcp-config}\"\n    mkdir -p \"$home\"\n    jq -n --arg command \"$hook\" '{hooks: {Stop: [{hooks: [{type: \"command\", command: $command, timeout: 1200}]}]}}' > \"$home/hooks.json\"\n    ;;\n  gemini-settings)\n    # Merged into what is there: the user-level settings may already carry other keys.\n    settings=\"$HOME/.gemini/settings.json\"\n    mkdir -p \"$HOME/.gemini\"\n    [ -s \"$settings\" ] || echo '{}' > \"$settings\"\n    jq --arg command \"$hook\" \\\n      '.hooks.AfterAgent = ((.hooks.AfterAgent // []) + [{hooks: [{type: \"command\", command: $command, timeout: 1200000}]}])' \\\n      \"$settings\" > \"$settings.new\"\n    mv \"$settings.new\" \"$settings\"\n    ;;\n  *) echo \"::warning::No stop hook is written for '$STOP_HOOK'.\" ;;\nesac"
 
       - name: Configure Git credentials
         env:
@@ -1730,7 +1732,9 @@ jobs:
 
           Run the repository'\''\'\'''\''s scripts and tools through '\''\'\'''\''pnpm'\''\'\'''\''.
 
-          Before any non-trivial change, read: AGENTS.md, ARCHITECTURE.md.'\'' --mcp-config "${RUNNER_TEMP}/gh-aw/mcp-config/mcp-servers.json" --prompt-file /tmp/gh-aw/aw-prompts/prompt.txt'
+          Before any non-trivial change, read: AGENTS.md, ARCHITECTURE.md.
+
+          Also read the rules learned from repeated review findings, .agents/learned-rules.md, if present.'\'' --mcp-config "${RUNNER_TEMP}/gh-aw/mcp-config/mcp-servers.json" --prompt-file /tmp/gh-aw/aw-prompts/prompt.txt'
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           ANTHROPIC_MODEL: claude-sonnet-5
@@ -1952,6 +1956,15 @@ jobs:
           if [ ! -f /tmp/gh-aw/agent_output.json ]; then
             echo '{"items":[]}' > /tmp/gh-aw/agent_output.json
           fi
+      - if: always()
+        name: Keep the done check's record
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
+        with:
+          if-no-files-found: ignore
+          name: ${{ needs.activation.outputs.artifact_prefix }}stop-check
+          path: /tmp/gh-aw/agent/verify-command.gave-up
+          retention-days: ${{ vars.GH_AW_DEFAULT_ARTIFACT_RETENTION_DAYS || '0' }}
+
       - name: Emit OTLP job conclusion before artifacts
         if: always() && env.GH_AW_OTEL_METRICS == 'true'
         continue-on-error: true
@@ -2285,11 +2298,19 @@ jobs:
           issue-number: ${{ inputs.issue-number }}
           labels: ${{ env.IMPLEMENT_LABEL }}
           token: ${{ steps.app-token.outputs.token }}
+      - name: Read whether the done check gave up
+        id: stop-check
+        if: always()
+        uses: ./.github/actions/implement/read-stop-check
+        with:
+          artifact-name: ${{ needs.activation.outputs.artifact_prefix }}stop-check
+        continue-on-error: true
       - name: Record the outcome
         if: always()
         uses: ./.github/actions/outcome/record-outcome
         with:
           detail: "${{ steps.app-token.outcome == 'failure' && 'The App token step failed: the App is not installed on this repository, or its ID or private-key secret is missing or wrong, so nothing after it ran.' || steps.publish.outputs.pr != '' && format('Opened pull request #{0} for this issue.', steps.publish.outputs.pr) || steps.publish.outcome == 'failure' && 'The agent asked for a pull request and its change could not be published; the step''s error says why, and the issue carries the review label.' || steps.publish.outputs.result == 'conflict' && 'The change conflicts with what landed on the branch point while it ran; nothing was pushed and the issue is a person''s.' || steps.publish.outputs.result == 'pushed' && 'This run''s branch was pushed already; the open-pushed-change sweep opens its pull request.' || steps.pipeline.outputs.declined == 'true' && format('The pipeline stopped: {0} in phase {1}, reason {2}. No pull request was requested.', steps.pipeline.outputs.outcome, steps.pipeline.outputs.phase, steps.pipeline.outputs.reason) || steps.pipeline.outputs.information == 'true' && 'The build needs information the issue and the repository do not hold; the questions are on the issue, which went back to refinement for a person''s answer.' || 'The run produced no pull request for this issue.' }}"
+          note: ${{ steps.stop-check.outputs.note }}
           outcome: ${{ steps.app-token.outcome == 'failure' && 'failed' || steps.publish.outputs.pr != '' && 'acted' || steps.publish.outcome == 'failure' && 'failed' || steps.publish.outputs.result == 'conflict' && 'handed-to-human' || steps.pipeline.outputs.declined == 'true' && 'handed-to-human' || steps.pipeline.outputs.information == 'true' && 'handed-to-human' || 'no-action' }}
           reason: ${{ steps.app-token.outcome == 'failure' && 'credential-refused' || steps.publish.outputs.pr != '' && 'acted' || steps.publish.outcome == 'failure' && 'invalid-input' || steps.publish.outputs.result == 'conflict' && 'conflict-handed-off' || steps.publish.outputs.result == 'pushed' && 'already-present' || steps.pipeline.outputs.declined == 'true' && 'pipeline-declined' || steps.pipeline.outputs.information == 'true' && 'needs-information' || steps.pipeline.outputs.environment == 'true' && 'egress-blocked' || 'no-eligible-change' }}
           route: implement
@@ -2675,6 +2696,7 @@ jobs:
         id: check
         run: bash ./.github/actions/implement/check-implement-eligibility/check-eligibility.sh
         env:
+          AWAITING_APPROVAL_LABEL: awaiting-approval
           BASE_BRANCH: main
           FUTURE_LABEL: future
           GH_TOKEN: ${{ github.token }}

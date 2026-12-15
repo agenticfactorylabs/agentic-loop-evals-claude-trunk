@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Managed by @agenticfactorylabs/loop@0.5.1. Source: payload/actions/belt/spend-tally/tally.sh. Profile digest: 92d2285e03b7. Update with `software-factory update --force`; consumer edits may be overwritten.
+# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/belt/spend-tally/tally.sh. Profile digest: e6f0b433df04. Update with `software-factory update --force`; consumer edits may be overwritten.
 #
 # The week's spend per route (feature 015 FR-009, FR-011, contracts/prices-and-budgets.md),
 # counted by the belt and kept on the loop's state issue as the `spend-tally` block:

@@ -1,7 +1,7 @@
 ---
-# Managed by @agenticfactorylabs/loop@0.5.1. Source: payload/workflows/agent-audit.md. Profile digest: 92d2285e03b7. Update with `software-factory update --force`; consumer edits may be overwritten.
+# Managed by @software-factory-dev/loop@0.5.1. Source: payload/workflows/agent-audit.md. Profile digest: e6f0b433df04. Update with `software-factory update --force`; consumer edits may be overwritten.
 env:
-  REPO_RULES: "Read-only repository audit. Report only reproducible, actionable defects with evidence. Look for: architectural layer violations, missing tests, security gaps, performance issues, and documentation drift. Do not modify files, commit, push, or run write operations. Install dependencies with 'pnpm install --frozen-lockfile'. Run 'pnpm run format' over the files you change before verifying. Run the repository's scripts and tools through 'pnpm'. Before any non-trivial change, read: AGENTS.md, ARCHITECTURE.md."
+  REPO_RULES: "Read-only repository audit. Report only reproducible, actionable defects with evidence. Look for: architectural layer violations, missing tests, security gaps, performance issues, and documentation drift. Do not modify files, commit, push, or run write operations. Install dependencies with 'pnpm install --frozen-lockfile'. Run 'pnpm run format' over the files you change before verifying. Run the repository's scripts and tools through 'pnpm'. Before any non-trivial change, read: AGENTS.md, ARCHITECTURE.md. Also read the rules learned from repeated review findings, .agents/learned-rules.md, if present."
   # The belt dispatches this worker as the App, and `on.bots:` does not apply to a called worker:
   # without its own list gh-aw refused the App (live check T040, 12/12/2026).
   GH_AW_ALLOWED_BOTS: "agenticfactorylabs-loop[bot],github-actions[bot]"
@@ -81,7 +81,7 @@ engine:
   # router's `audit` group says too; the per-subject groups of implement and the others exist
   # because those run once per issue or pull request, and this does not.
   id: claude
-  args: ["--append-system-prompt", "Install dependencies with 'pnpm install --frozen-lockfile'.\n\nRun 'pnpm run format' over the files you change before verifying.\n\nRun the repository's scripts and tools through 'pnpm'.\n\nBefore any non-trivial change, read: AGENTS.md, ARCHITECTURE.md."]
+  args: ["--append-system-prompt", "Install dependencies with 'pnpm install --frozen-lockfile'.\n\nRun 'pnpm run format' over the files you change before verifying.\n\nRun the repository's scripts and tools through 'pnpm'.\n\nBefore any non-trivial change, read: AGENTS.md, ARCHITECTURE.md.\n\nAlso read the rules learned from repeated review findings, .agents/learned-rules.md, if present."]
 model: claude-opus-5-5
 # This route's model host (feature 015 US1): each route may run its own engine and provider, so
 # the host is the route's, merged with every other host the shared defaults allow.

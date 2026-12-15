@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Managed by @agenticfactorylabs/loop@0.5.1. Source: payload/actions/router/classify-route/classify-route.sh. Profile digest: 92d2285e03b7. Update with `software-factory update --force`; consumer edits may be overwritten.
+# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/router/classify-route/classify-route.sh. Profile digest: e6f0b433df04. Update with `software-factory update --force`; consumer edits may be overwritten.
 # Classify one GitHub event into exactly one route. Pure: no network, no gh calls, so
 # verify-route-matrix.sh can source this file and exercise the same code the router runs.
 #
@@ -49,6 +49,8 @@ readonly BELT_CRON="23 * * * *"
 # that can fall behind another, so there is nothing to carry back down (FR-079).
 # The loop-health audit's weekly backstop (feature 015 FR-022), with its route.
 readonly LOOP_AUDIT_CRON="37 2 * * 1"
+# The repeated-findings pass (feature 016 FR-022), with its route.
+readonly LEARN_RULES_CRON="23 4 * * 3"
 # Whether the merge gate also assesses people's pull requests, advise-only (feature 007 X11,
 # FR-027). A failed CI run already reaches the gate whoever opened the pull request; with this
 # on, a green one on a person's pull request does too.
@@ -332,6 +334,8 @@ classify_route() {
         route="sync-stages"
       elif [ -n "${LOOP_AUDIT_CRON:-}" ] && [ "${SCHEDULE:-}" = "$LOOP_AUDIT_CRON" ]; then
         route="loop-audit"
+      elif [ -n "${LEARN_RULES_CRON:-}" ] && [ "${SCHEDULE:-}" = "$LEARN_RULES_CRON" ]; then
+        route="learn-rules"
       else
         error="no route for cron '${SCHEDULE:-}'"
       fi
@@ -446,6 +450,11 @@ classify_route() {
           # The loop-health audit (feature 015 FR-020): the belt dispatches it as triggered when
           # the loop's history warrants it, and a person may dispatch it by hand.
           route="loop-audit"
+          trigger_kind="${INPUT_TRIGGER_KIND:-manual}"
+          ;;
+        learn-rules)
+          # The repeated-findings pass (feature 016 FR-022), by hand; its clock is above.
+          route="learn-rules"
           trigger_kind="${INPUT_TRIGGER_KIND:-manual}"
           ;;
         *)
