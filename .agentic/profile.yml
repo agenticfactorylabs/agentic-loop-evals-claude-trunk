@@ -81,6 +81,8 @@ gate:
   reach:
     ownerPaths: ["owned/**"]
     newDependencies: true
+  baseTests:
+    enabled: true
 constitution:
   entry: AGENTS.md
   docs:
@@ -105,3 +107,11 @@ dormancy:
   enabled: true
   dormantRate:
     belt: "53 5 * * *"
+
+learnedRules:
+  enabled: true
+
+refine:
+  readiness:
+    threshold: 70
+  requireApproval: true

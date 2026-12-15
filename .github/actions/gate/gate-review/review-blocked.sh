@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Managed by @agenticfactorylabs/loop@0.5.1. Source: payload/actions/gate/gate-review/review-blocked.sh. Profile digest: 92d2285e03b7. Update with `software-factory update --force`; consumer edits may be overwritten.
+# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/gate/gate-review/review-blocked.sh. Profile digest: e6f0b433df04. Update with `software-factory update --force`; consumer edits may be overwritten.
 #
 # Does a change request hold this pull request for a person? Writes `review_blocked=true|false`.
 #

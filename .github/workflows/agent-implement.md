@@ -1,8 +1,8 @@
 ---
-# Managed by @agenticfactorylabs/loop@0.5.1. Source: payload/workflows/agent-implement.md. Profile digest: 92d2285e03b7. Update with `software-factory update --force`; consumer edits may be overwritten.
+# Managed by @software-factory-dev/loop@0.5.1. Source: payload/workflows/agent-implement.md. Profile digest: e6f0b433df04. Update with `software-factory update --force`; consumer edits may be overwritten.
 env:
   VERIFY_COMMANDS: "pnpm install --frozen-lockfile && pnpm run build && pnpm run test"
-  REPO_RULES: "Implement only the selected issue. Follow the repository's own documentation and conventions, and do not weaken tests or bypass checks. Install dependencies with 'pnpm install --frozen-lockfile'. Run 'pnpm run format' over the files you change before verifying. Run the repository's scripts and tools through 'pnpm'. Before any non-trivial change, read: AGENTS.md, ARCHITECTURE.md."
+  REPO_RULES: "Implement only the selected issue. Follow the repository's own documentation and conventions, and do not weaken tests or bypass checks. Install dependencies with 'pnpm install --frozen-lockfile'. Run 'pnpm run format' over the files you change before verifying. Run the repository's scripts and tools through 'pnpm'. Before any non-trivial change, read: AGENTS.md, ARCHITECTURE.md. Also read the rules learned from repeated review findings, .agents/learned-rules.md, if present."
   VERIFY_COMMANDS_SCOPED: "pnpm run lint"
   LINT_FIX_COMMAND: "pnpm run lint --fix"
   PLAN_RUN_SKILL: plan-run
@@ -125,6 +125,7 @@ jobs:
           ISSUE_NUMBER: ${{ inputs.issue-number }}
           BASE_BRANCH: "main"
           FUTURE_LABEL: "future"
+          AWAITING_APPROVAL_LABEL: "awaiting-approval"
         run: bash ./.github/actions/implement/check-implement-eligibility/check-eligibility.sh
 
       # Asked here, and not only in the router, because here is inside the concurrency
@@ -501,6 +502,14 @@ jobs:
           token: ${{ steps.app-token.outputs.token }}
           issue-number: ${{ inputs.issue-number }}
           labels: ${{ env.IMPLEMENT_LABEL }}
+      - name: Read whether the done check gave up
+        id: stop-check
+        if: always()
+        # Never the reason a run fails: without the record the line just carries no note.
+        continue-on-error: true
+        uses: ./.github/actions/implement/read-stop-check
+        with:
+          artifact-name: ${{ needs.activation.outputs.artifact_prefix }}stop-check
       - name: Record the outcome
         if: always()
         uses: ./.github/actions/outcome/record-outcome
@@ -509,6 +518,7 @@ jobs:
           reason: ${{ steps.app-token.outcome == 'failure' && 'credential-refused' || steps.publish.outputs.pr != '' && 'acted' || steps.publish.outcome == 'failure' && 'invalid-input' || steps.publish.outputs.result == 'conflict' && 'conflict-handed-off' || steps.publish.outputs.result == 'pushed' && 'already-present' || steps.pipeline.outputs.declined == 'true' && 'pipeline-declined' || steps.pipeline.outputs.information == 'true' && 'needs-information' || steps.pipeline.outputs.environment == 'true' && 'egress-blocked' || 'no-eligible-change' }}
           route: implement
           subject: ${{ format('#{0}', inputs.issue-number) }}
+          note: ${{ steps.stop-check.outputs.note }}
           detail: "${{ steps.app-token.outcome == 'failure' && 'The App token step failed: the App is not installed on this repository, or its ID or private-key secret is missing or wrong, so nothing after it ran.' || steps.publish.outputs.pr != '' && format('Opened pull request #{0} for this issue.', steps.publish.outputs.pr) || steps.publish.outcome == 'failure' && 'The agent asked for a pull request and its change could not be published; the step''s error says why, and the issue carries the review label.' || steps.publish.outputs.result == 'conflict' && 'The change conflicts with what landed on the branch point while it ran; nothing was pushed and the issue is a person''s.' || steps.publish.outputs.result == 'pushed' && 'This run''s branch was pushed already; the open-pushed-change sweep opens its pull request.' || steps.pipeline.outputs.declined == 'true' && format('The pipeline stopped: {0} in phase {1}, reason {2}. No pull request was requested.', steps.pipeline.outputs.outcome, steps.pipeline.outputs.phase, steps.pipeline.outputs.reason) || steps.pipeline.outputs.information == 'true' && 'The build needs information the issue and the repository do not hold; the questions are on the issue, which went back to refinement for a person''s answer.' || 'The run produced no pull request for this issue.' }}"
       # A run ending is an event GitHub always delivers; its schedules it does not (FR-116). So
       # each terminal job starts the belt -- queued work, cleared blockers, retries --
@@ -822,7 +832,7 @@ runs-on-slim: ubuntu-24.04
 
 engine:
   id: claude
-  args: ["--settings", "/tmp/gh-aw/agent/claude-settings.json", "--append-system-prompt", "Install dependencies with 'pnpm install --frozen-lockfile'.\n\nRun 'pnpm run format' over the files you change before verifying.\n\nRun the repository's scripts and tools through 'pnpm'.\n\nBefore any non-trivial change, read: AGENTS.md, ARCHITECTURE.md."]
+  args: ["--settings", "/tmp/gh-aw/agent/claude-settings.json", "--append-system-prompt", "Install dependencies with 'pnpm install --frozen-lockfile'.\n\nRun 'pnpm run format' over the files you change before verifying.\n\nRun the repository's scripts and tools through 'pnpm'.\n\nBefore any non-trivial change, read: AGENTS.md, ARCHITECTURE.md.\n\nAlso read the rules learned from repeated review findings, .agents/learned-rules.md, if present."]
   # The agent job's own concurrency group. The compiler's default is one group per workflow,
   # so every implement agent in the repository queued behind the last whatever the router
   # allowed; per issue, the router's implement lanes are the only limit (20/11/2026).
@@ -846,6 +856,16 @@ checkout:
   fetch: ["*"]
   fetch-depth: 0
 
+post-steps:
+  # The done check's record that it gave up (feature 016 FR-020), for conclude's outcome line.
+  - name: Keep the done check's record
+    if: always()
+    uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
+    with:
+      name: ${{ needs.activation.outputs.artifact_prefix }}stop-check
+      path: /tmp/gh-aw/agent/verify-command.gave-up
+      if-no-files-found: ignore
+
 steps:
   - name: Load implementation context
     uses: ./.github/actions/forge/load-issue-context
@@ -855,17 +875,48 @@ steps:
       output-path: ${{ env.ISSUE_CONTEXT_PATH }}
   # Under an engine with a stop hook the session cannot finish while the verify command fails;
   # it is refused three times at most, then may end, and the gate still checks CI (feature 007
-  # X10, FR-026). The settings file is the engine's; the hook is a managed script.
+  # X10, FR-026). One script under every engine that can refuse a stop, each handed it its own way,
+  # outside the checkout (feature 016 US3, contracts/done-check.md); the hook is a managed script.
   - name: Hand the verify command to the session's stop hook
     env:
       VERIFY: ${{ env.VERIFY_COMMANDS }}
+      STOP_HOOK: claude-settings
     run: |
       set -euo pipefail
       mkdir -p /tmp/gh-aw/agent
       printf '%s\n' "$VERIFY" > /tmp/gh-aw/agent/verify-command
-      cat > /tmp/gh-aw/agent/claude-settings.json <<'JSON'
+      hook="bash .github/actions/implement/verify-on-stop/verify-on-stop.sh"
+      case "$STOP_HOOK" in
+        claude-settings)
+          cat > /tmp/gh-aw/agent/claude-settings.json <<'JSON'
       {"hooks":{"Stop":[{"hooks":[{"type":"command","command":"bash .github/actions/implement/verify-on-stop/verify-on-stop.sh","timeout":1200}]}]}}
       JSON
+          ;;
+        copilot-hooks)
+          # Copilot reads a refusal as JSON on stdout; exit 2 is only a warning to it.
+          home="${COPILOT_HOME:-$HOME/.copilot}"
+          mkdir -p "$home/hooks"
+          jq -n --arg command "VERIFY_ON_STOP_FORMAT=json $hook" \
+            '{version: 1, hooks: {agentStop: [{type: "command", bash: $command, timeoutSec: 1200}]}}' \
+            > "$home/hooks/verify-on-stop.json"
+          ;;
+        codex-hooks)
+          home="${CODEX_HOME:-/tmp/gh-aw/mcp-config}"
+          mkdir -p "$home"
+          jq -n --arg command "$hook" '{hooks: {Stop: [{hooks: [{type: "command", command: $command, timeout: 1200}]}]}}' > "$home/hooks.json"
+          ;;
+        gemini-settings)
+          # Merged into what is there: the user-level settings may already carry other keys.
+          settings="$HOME/.gemini/settings.json"
+          mkdir -p "$HOME/.gemini"
+          [ -s "$settings" ] || echo '{}' > "$settings"
+          jq --arg command "$hook" \
+            '.hooks.AfterAgent = ((.hooks.AfterAgent // []) + [{hooks: [{type: "command", command: $command, timeout: 1200000}]}])' \
+            "$settings" > "$settings.new"
+          mv "$settings.new" "$settings"
+          ;;
+        *) echo "::warning::No stop hook is written for '$STOP_HOOK'." ;;
+      esac
 
 # The pipeline refuses to start without its specification tool, and it is right to: every phase
 # after exploration writes through it. It used to arrive only through the OpenCode engine's own
