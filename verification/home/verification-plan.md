@@ -10,4 +10,5 @@ journey:
     steps:
       - open: /
       - expect: { text: "Durations" }
+      - expect: { text: "Built" }
 ```

@@ -5,8 +5,8 @@
   "type": "module",
   "packageManager": "pnpm@10.30.3",
   "scripts": {
-    "build": "node --check src/duration.mjs",
-    "lint": "node --check src/duration.mjs && node --check test/duration.test.mjs",
+    "build": "node --check src/duration.mjs && node scripts/build.mjs",
+    "lint": "node --check src/duration.mjs && node --check test/duration.test.mjs && node --check src/build-date.mjs && node --check test/build-date.test.mjs && node --check scripts/build.mjs",
     "test": "node --test test/*.test.mjs",
     "preview": "node scripts/preview.mjs"
   }
