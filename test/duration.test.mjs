@@ -18,6 +18,22 @@ test("refuses anything else", () => {
   assert.equal(parse("1x"), null);
 });
 
+test("refuses magnitudes it cannot store exactly", () => {
+  assert.equal(parse("9007199254740993s"), null);
+  assert.equal(parse("99999999999999999999s"), null);
+});
+
+test("the largest safe values still round-trip", () => {
+  const ms = parse("9007199254740s");
+  assert.equal(ms, 9007199254740000);
+  assert.ok(ms <= Number.MAX_SAFE_INTEGER);
+  // 9007199254740000ms is also an exact whole number of minutes, so format()
+  // picks the larger unit (its documented "largest unit that divides exactly"
+  // rule) rather than echoing back the seconds spelling that was parsed.
+  assert.equal(format(ms), "150119987579m");
+  assert.equal(parse(format(ms)), ms);
+});
+
 test("formats in the largest unit that divides exactly", () => {
   assert.equal(format(300_000), "5m");
   assert.equal(format(90_000), "90s");

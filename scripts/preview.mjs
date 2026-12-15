@@ -10,17 +10,21 @@ const types = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": 
 
 export function server() {
   return createServer(async (request, response) => {
-    const asked = decodeURIComponent(new URL(request.url ?? "/", "http://localhost").pathname);
-    const file = normalize(join(root, asked.endsWith("/") ? `${asked}index.html` : asked));
-    if (!file.startsWith(root)) {
-      response.writeHead(403).end();
-      return;
-    }
     try {
-      const body = await readFile(file);
-      response.writeHead(200, { "content-type": types[extname(file)] ?? "application/octet-stream" }).end(body);
+      const asked = decodeURIComponent(new URL(request.url ?? "/", "http://localhost").pathname);
+      const file = normalize(join(root, asked.endsWith("/") ? `${asked}index.html` : asked));
+      if (!file.startsWith(root)) {
+        response.writeHead(403).end();
+        return;
+      }
+      try {
+        const body = await readFile(file);
+        response.writeHead(200, { "content-type": types[extname(file)] ?? "application/octet-stream" }).end(body);
+      } catch {
+        response.writeHead(404).end("not found");
+      }
     } catch {
-      response.writeHead(404).end("not found");
+      response.writeHead(400).end("bad request");
     }
   });
 }

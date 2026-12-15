@@ -54,7 +54,7 @@ release:
 audit:
   cronSlot: 3
   architecture:
-    layers: [{"name": "web", "paths": ["src/web/**"], "mayImport": ["domain", "shared"]}, {"name": "domain", "paths": ["src/domain/**"], "mayImport": ["shared"]}, {"name": "shared", "paths": ["src/shared/**"], "mayImport": []}]
+    layers: [{"name": "web", "paths": ["src/web/**"], "mayImport": ["domain", "shared"]}, {"name": "domain", "paths": ["src/domain/**"], "mayImport": ["shared"]}, {"name": "shared", "paths": ["src/shared/**"], "mayImport": []}, {"name": "billing", "paths": ["src/billing/**"], "mayImport": ["shared"]}, {"name": "legacy", "paths": ["src/legacy/**"], "mayImport": []}]
     moduleDepth: 2
 crons:
   audit: off
